@@ -1,0 +1,5 @@
+[client]
+host=127.0.0.1
+user=knw_backup
+password=replace_with_private_password
+protocol=tcp

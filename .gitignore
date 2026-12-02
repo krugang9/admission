@@ -1,0 +1,47 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+/connect.php
+auth.json
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*credentials*.json
+/config/*.json
+/deploy/mysql-backup.cnf
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Applicant data, sessions, generated PDFs, exports and backups
+/storage/**
+!/storage/.gitkeep
+/uploads/**
+!/uploads/.gitkeep
+/backups/
+/output/
+/tmp/
+*.log
+*.zip
+*.sql.gz
+*.sql.zip
+*.sqlite
+*.sqlite-*
+*.xlsx
+*.csv
+*.bak
+
+# Local tools and editor files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Generated build inventory
+/BUILD_MANIFEST.sha256

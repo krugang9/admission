@@ -1,0 +1,7 @@
+Options -Indexes
+RewriteEngine On
+# Only public files may be served, even when this folder is under Laragon www.
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(?:app|bin|database|resources|storage|tests|vendor|workers)(?:/|$) - [F,L,NC]
+RewriteRule ^public(?:/|$) - [L]
+RewriteRule ^(.*)$ public/$1 [L]

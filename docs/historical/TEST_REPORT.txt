@@ -1,0 +1,15 @@
+No syntax errors detected in ./app/admission.php
+No syntax errors detected in ./app/admin.php
+No syntax errors detected in ./app/bootstrap.php
+No syntax errors detected in ./app/pdf.php
+No syntax errors detected in ./workers/pdf-worker.php
+No syntax errors detected in ./public/api/index.php
+No syntax errors detected in ./tests/unit.php
+No syntax errors detected in ./bin/create-admin.php
+PASS Thai date
+PASS encryption roundtrip
+PASS HMAC
+PASS invalid date
+PASS Argon2id
+
+MySQL integration, dependency install, PDF rendering and load testing: NOT RUN.

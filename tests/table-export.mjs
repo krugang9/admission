@@ -1,0 +1,13 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {xlsx,csv} from '../public/assets/table-export.js';
+let captured;
+globalThis.document={createElement:()=>({click(){}})};
+URL.createObjectURL=blob=>{captured=blob;return 'blob:test'};URL.revokeObjectURL=()=>{};
+globalThis.setTimeout=()=>0;
+xlsx(['เลขสมัคร','โทรศัพท์','ข้อความ'],[['7010001','0857519129','=1+1'],['ทดสอบ','00001','<>&']],'test');
+assert(captured.type.includes('spreadsheetml'));
+await fs.writeFile('storage/tmp/test-table-export.xlsx',new Uint8Array(await captured.arrayBuffer()));
+csv(['ข้อความ'],[['=1+1'],['ทดสอบ "ข้อความ"']],'test');
+const text=await captured.text();assert(text.includes("'=1+1"));assert(text.includes('""ข้อความ""'));
+console.log('PASS XLSX generated and CSV escapes formula/quotes');

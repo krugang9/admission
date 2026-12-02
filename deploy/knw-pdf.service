@@ -1,0 +1,18 @@
+[Unit]
+Description=KNW PDF queue worker
+After=network.target
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/knw-admission/KNW_Admission_V4_1_COMPLETE_INTEGRATION
+ExecStart=/bin/sh -c 'while true; do /usr/bin/php /srv/knw-admission/KNW_Admission_V4_1_COMPLETE_INTEGRATION/workers/pdf-worker.php; sleep 2; done'
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/knw-admission/KNW_Admission_V4_1_COMPLETE_INTEGRATION/storage
+[Install]
+WantedBy=multi-user.target

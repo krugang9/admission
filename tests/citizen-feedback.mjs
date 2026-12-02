@@ -1,0 +1,27 @@
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source=readFileSync(new URL('../public/assets/app.js',import.meta.url),'utf8');
+let feedback;
+let registered=true,calls=0;
+const context=vm.createContext({crypto:{randomUUID:()=> 'test'},setTimeout,clearTimeout,api:async()=>{calls++;return {registered}},el:(_,text,attrs)=>feedback={textContent:text,...attrs}});
+vm.runInContext(source.slice(source.indexOf('function validateCitizenInput('),source.indexOf('async function publicPrintView('))+';globalThis.validate=validateCitizenInput;',context);
+const listeners={},attrs={},input={value:'',parentElement:{append(){}},classList:{toggle(){}},setCustomValidity(message){this.error=message},setAttribute(key,value){attrs[key]=value},getAttribute(key){return attrs[key]||null},addEventListener(event,handler){listeners[event]=handler}};
+context.validate(input);
+assert.equal(feedback.textContent,'');
+input.value='3420900985502';listeners.input();assert.match(feedback.textContent,/ไม่ถูกต้อง/);assert.equal(attrs['aria-invalid'],'true');assert.ok(input.error);
+input.value='3420900985501';listeners.input();assert.equal(input.error,'');assert.equal(attrs['aria-invalid'],'false');assert.match(feedback.textContent,/ผ่านการตรวจสอบ/);
+input.value='123';listeners.blur();assert.match(feedback.textContent,/ครบ 13 หลัก/);
+for(const id of ['0000000000000','1111111111111','1234567890122','342090098550a']){input.value=id;listeners.input();assert.ok(input.error,id)}
+input.value='1234567890121';listeners.input();assert.equal(input.error,'');
+console.log('PASS immediate checksum feedback, corrected value, blur, repeated digits, nonnumeric input');
+input.value='';input.isConnected=true;context.validate(input,{checkDuplicate:true});
+input.value='3420900985501';listeners.input();assert.match(input.error,/กำลังตรวจสอบ/);
+await new Promise(resolve=>setTimeout(resolve,350));
+assert.match(feedback.textContent,/ไม่สามารถสมัครซ้ำได้/);assert.ok(input.error);
+listeners.blur();assert.match(input.error,/ไม่สามารถสมัครซ้ำได้/);assert.equal(calls,1);
+registered=false;input.value='1234567890121';listeners.input();
+await new Promise(resolve=>setTimeout(resolve,350));assert.equal(input.error,'');assert.match(feedback.textContent,/สามารถใช้สมัครได้/);
+input.value='3420900985501';listeners.input();input.value='123';listeners.input();
+await new Promise(resolve=>setTimeout(resolve,350));assert.equal(calls,2);assert.ok(input.error);
+console.log('PASS duplicate blocked immediately, pending submission blocked, available ID accepted, blur preserves duplicate, cancelled stale lookup');

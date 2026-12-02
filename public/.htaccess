@@ -1,0 +1,13 @@
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^api/v1(?:/.*)?$ api/index.php [L,QSA]
+<IfModule mod_headers.c>
+ Header always set X-Content-Type-Options "nosniff"
+ Header always set Referrer-Policy "no-referrer"
+ Header always set X-Frame-Options "DENY" "expr=%{THE_REQUEST} !~ m#/api/v1/applications/print/[a-f0-9]{48}(?:[? ]|$)#"
+ Header always set X-Frame-Options "SAMEORIGIN" "expr=%{THE_REQUEST} =~ m#/api/v1/applications/print/[a-f0-9]{48}(?:[? ]|$)#"
+ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+ Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" "expr=%{THE_REQUEST} !~ m#/api/v1/applications/print/[a-f0-9]{48}(?:[? ]|$)#"
+ Header always set Content-Security-Policy "default-src 'none'; frame-ancestors 'self'" "expr=%{THE_REQUEST} =~ m#/api/v1/applications/print/[a-f0-9]{48}(?:[? ]|$)#"
+</IfModule>

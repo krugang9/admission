@@ -1,0 +1,22 @@
+KNW V4 static verification
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+No syntax errors detected in ./app/admission.php
+No syntax errors detected in ./app/production.php
+No syntax errors detected in ./app/admin.php
+No syntax errors detected in ./app/bootstrap.php
+No syntax errors detected in ./app/extended.php
+No syntax errors detected in ./app/pdf.php
+No syntax errors detected in ./workers/pdf-worker.php
+No syntax errors detected in ./public/api/index.php
+No syntax errors detected in ./tests/unit.php
+No syntax errors detected in ./bin/import-legacy.php
+No syntax errors detected in ./bin/create-admin.php
+No syntax errors detected in ./bin/maintenance.php
+No syntax errors detected in ./bin/backup.php
+PASS Thai date
+PASS encryption roundtrip
+PASS HMAC
+PASS invalid date
+PASS Argon2id
+PASS: JS and shell syntax
+NOT RUN: MySQL, PDF rendering, browser E2E, k6, OWASP, restore
