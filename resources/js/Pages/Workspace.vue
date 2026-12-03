@@ -6,6 +6,7 @@ import {mountLegacyPage} from '../Legacy/app.js';
 import {api} from '../lib.js';
 import '../../css/legacy.css';
 import '../../css/admin-workspace.css';
+import '../../css/workspace-dialogs.css';
 const props=defineProps({mode:String});const error=ref('');let timer;
 const titles={search:'ตรวจสอบใบสมัคร',admin:'จัดการข้อมูลผู้สมัคร',superadmin:'Super Admin'};
 let lastActivity=Date.now();const touch=()=>{lastActivity=Date.now();};
