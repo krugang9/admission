@@ -1,0 +1,19 @@
+.legacy-page .sequence-card { margin-top: 16px; padding: 22px; border: 1px solid #d8e6e0; border-radius: 14px; background: #fff; }
+.legacy-page .sequence-card h3 { margin: 0 0 18px; color: #145b43; font-size: 18px; }
+.legacy-page .sequence-prefix-form { display: flex; align-items: end; gap: 12px 20px; flex-wrap: wrap; }
+.legacy-page .sequence-prefix-form label { width: 180px; }
+.legacy-page .sequence-prefix-form input { margin-bottom: 0; }
+.legacy-page .sequence-next { align-self: center; margin: 0; padding: 10px 14px; border-radius: 9px; background: #edf5ff; color: #1955a3; font-size: 15px; font-weight: 700; }
+.legacy-page .sequence-reset-toggle { margin-top: 18px; border-color: #ba731d; color: #89500e; background: #fff8e9; }
+.legacy-page .sequence-reset-form { margin-top: 18px; padding: 20px; border: 1px solid #edc285; border-radius: 12px; background: #fffbf3; }
+.legacy-page .sequence-reset-form[hidden] { display: none; }
+.legacy-page .sequence-reset-form h4 { margin: 0 0 10px; font-size: 17px; color: #89500e; }
+.legacy-page .sequence-reset-help { margin-bottom: 16px; color: #66543a; font-size: 14px; line-height: 1.7; }
+.legacy-page .sequence-reset-inputs { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(200px, 2fr); gap: 18px; }
+.legacy-page .sequence-reset-inputs input { margin-bottom: 0; background: #fff; }
+.legacy-page .sequence-reset-preview { margin: 14px 0; font-size: 14px; color: #4c6074; }
+.legacy-page .sequence-reset-error { margin: 12px 0; color: #b42338; font-size: 14px; }
+.legacy-page .sequence-reset-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.legacy-page .sequence-reset-submit { border-color: #ac5c0d; background: #ac5c0d; color: #fff; }
+.legacy-page .sequence-reset-submit:hover { background: #8f4908; }
+@media(max-width:650px) { .legacy-page .sequence-card { padding: 16px; }.legacy-page .sequence-reset-form { padding: 16px; }.legacy-page .sequence-reset-inputs { grid-template-columns: 1fr; gap: 12px; }.legacy-page .sequence-reset-actions button { flex: 1; } }

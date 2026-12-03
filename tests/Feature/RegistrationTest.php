@@ -107,4 +107,55 @@ class RegistrationTest extends TestCase {
         config(['admission.data_key'=>'base64:'.base64_encode(hex2bin(str_repeat('ab',32)))]);
         $this->assertSame($value,dec($encrypted));$this->assertSame($expected,lookup('1234567890121'));
     }
+    private function loginStaff(string $role='SUPER_ADMIN'):void {
+        DB::table('users')->insertOrIgnore(['username'=>$role,'password_hash'=>password_hash('test-password',PASSWORD_ARGON2ID),'role'=>$role]);
+        $this->postJson('/api/v1/auth/login',['username'=>$role,'password'=>'test-password'])->assertOk();
+    }
+    public function test_sequence_reset_requires_superadmin_password_and_fresh_state():void {
+        DB::table('number_sequences')->where('round_id',1)->update(['last_number'=>9]);
+        $body=['year_id'=>1,'prefix'=>'701','last_number'=>9,'start_number'=>1,'password'=>'test-password'];
+        $this->postJson('/api/v1/superadmin/sequences/1/reset',$body)->assertStatus(401);
+        $this->loginStaff('ADMIN');
+        $this->getJson('/api/v1/superadmin/sequences')->assertStatus(403);
+        $this->postJson('/api/v1/superadmin/sequences/1/reset',$body)->assertStatus(403);
+        $this->loginStaff();
+        $this->postJson('/api/v1/superadmin/sequences/1/reset',array_replace($body,['password'=>'wrong']))->assertStatus(401)->assertJsonPath('error.code','CONFIRM_PASSWORD_FAILED');
+        foreach([0,10000] as $start)$this->postJson('/api/v1/superadmin/sequences/1/reset',array_replace($body,['start_number'=>$start]))->assertStatus(422);
+        foreach([['last_number'=>8],['prefix'=>'702'],['year_id'=>99999]] as $change)$this->postJson('/api/v1/superadmin/sequences/1/reset',array_replace($body,$change))->assertStatus(409);
+        $this->assertSame(9,(int)DB::table('number_sequences')->where('round_id',1)->value('last_number'));
+        $this->assertDatabaseMissing('audit_logs',['action'=>'RESET_SEQUENCE']);
+        $this->postJson('/api/v1/superadmin/sequences/1/reset',$body)->assertOk()->assertJsonPath('data.next_code','7010001');
+        $this->assertSame(0,(int)DB::table('number_sequences')->where('round_id',1)->value('last_number'));
+        $this->assertDatabaseCount('applications',0);
+        $audit=DB::table('audit_logs')->where('action','RESET_SEQUENCE')->first();
+        $this->assertNotNull($audit);$this->assertStringNotContainsString('password',$audit->redacted_detail);
+        $this->assertSame(9,json_decode($audit->redacted_detail,true)['previous_last_number']);
+    }
+    public function test_reset_reuses_available_numbers_and_skips_existing_applications():void {
+        DB::table('number_sequences')->where('round_id',1)->update(['last_number'=>1]);
+        $key=(string)Str::uuid();$existing=$this->submit($key)->assertCreated()->assertJsonPath('data.admission_code','7010002');
+        DB::table('number_sequences')->where('round_id',1)->update(['last_number'=>9]);
+        $this->loginStaff();
+        $this->postJson('/api/v1/superadmin/sequences/1/reset',['year_id'=>1,'prefix'=>'701','last_number'=>9,'start_number'=>1,'password'=>'test-password'])
+            ->assertOk()->assertJsonPath('data.next_code','7010001');
+        $payload=$this->payload();$payload['idcard']='3420900985501';
+        $this->submit(null,$payload)->assertCreated()->assertJsonPath('data.admission_code','7010001');
+        $payload['idcard']='9999999999994';
+        $this->submit(null,$payload)->assertCreated()->assertJsonPath('data.admission_code','7010003');
+        $this->submit($key)->assertCreated()->assertJsonPath('data.public_id',$existing->json('data.public_id'))->assertJsonPath('data.admission_code','7010002');
+        $this->assertDatabaseCount('applications',3);
+        $this->assertSame(3,(int)DB::table('number_sequences')->where('round_id',1)->value('last_number'));
+        $this->getJson('/api/v1/superadmin/sequences')->assertOk()->assertJsonFragment(['next_code'=>'7010004','first_available_code'=>'7010004','has_applications'=>true]);
+    }
+    public function test_sequence_reset_accepts_custom_start_and_rejects_an_exhausted_range():void {
+        $this->loginStaff();
+        $this->postJson('/api/v1/superadmin/sequences/1/reset',['year_id'=>1,'prefix'=>'701','last_number'=>0,'start_number'=>9999,'password'=>'test-password'])
+            ->assertOk()->assertJsonPath('data.next_code','7019999');
+        $this->submit()->assertCreated()->assertJsonPath('data.admission_code','7019999');
+        $this->postJson('/api/v1/superadmin/sequences/1/reset',['year_id'=>1,'prefix'=>'701','last_number'=>9999,'start_number'=>9999,'password'=>'test-password'])
+            ->assertStatus(409)->assertJsonPath('error.code','SEQUENCE_EXHAUSTED');
+        $this->assertSame(9999,(int)DB::table('number_sequences')->where('round_id',1)->value('last_number'));
+        $this->assertSame(0,(int)DB::table('number_sequences')->where('round_id',2)->value('last_number'));
+        $this->assertDatabaseCount('applications',1);
+    }
 }

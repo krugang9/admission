@@ -46,9 +46,10 @@ class RegistrationService {
             if(DB::table('applications')->where('year_id',$program->year_id)->where('applicant_id',$person->id)->exists())fail(409,'DUPLICATE_APPLICATION','มีใบสมัครในปีการศึกษานี้แล้ว กรุณาใช้เมนูตรวจสอบใบสมัคร');
             $sequences=DB::table('number_sequences')->where('round_id',$program->round_id)->where('active',1)->lockForUpdate()->get();
             if($sequences->count()!==1)fail(409,'SEQUENCE_CONFIGURATION','การตั้งค่าเลขสมัครไม่ครบ กรุณาติดต่อเจ้าหน้าที่');
-            $sequence=$sequences->first();$number=(int)$sequence->last_number+1;
-            if($number>9999)fail(409,'SEQUENCE_EXHAUSTED');
-            $code=$sequence->prefix.str_pad((string)$number,4,'0',STR_PAD_LEFT);
+            $sequence=$sequences->first();$numbers=app(AdmissionNumberService::class);
+            $number=$numbers->availableNumber((int)$sequence->year_id,$sequence->prefix,(int)$sequence->last_number+1);
+            if($number===null)fail(409,'SEQUENCE_EXHAUSTED');
+            $code=$numbers->code($sequence->prefix,$number);
             DB::table('number_sequences')->where('year_id',$sequence->year_id)->where('prefix',$sequence->prefix)->update(['last_number'=>$number]);
             $publicId=random_bytes(16);
             $id=DB::table('applications')->insertGetId(['public_id'=>$publicId,'applicant_id'=>$person->id,'year_id'=>$program->year_id,'round_id'=>$program->round_id,'grade'=>$program->grade,'program_id'=>$programId,'admission_code'=>$code,'access_hash'=>$hash]);

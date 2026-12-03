@@ -13,6 +13,8 @@ if($method==='POST'&&$path==='/applications')jsonOut(register(body()),201);
 if($method==='POST'&&$path==='/applications/verify')jsonOut(verifyApplication(body()));
 if($method==='POST'&&$path==='/auth/login'){limitRate('login',8);$b=body();$u=one('SELECT * FROM users WHERE username=? AND active=1',[fieldString($b,'username',100,true)]);if(!$u||!password_verify(fieldString($b,'password',255,true),$u['password_hash']))fail(401,'LOGIN_FAILED');sessionStart();admissionRegenerateSession(true);$_SESSION=['uid'=>(int)$u['id'],'staff_last_activity'=>time(),'csrf'=>bin2hex(random_bytes(32))];jsonOut(['username'=>$u['username'],'role'=>$u['role'],'csrf'=>$_SESSION['csrf']]);}
 if($path==='/auth/me'&&$method==='GET')jsonOut(actor());
+if(preg_match('~^/superadmin/sequences/(\d+)/reset$~',$path,$m)&&$method==='POST'){$u=actor(true);csrf();jsonOut(app(\App\Services\AdmissionNumberService::class)->reset((int)$m[1],body(),(int)$u['id']));}
+if($path==='/superadmin/sequences'&&$method==='GET'){actor(true);jsonOut(app(\App\Services\AdmissionNumberService::class)->listing());}
 if(preg_match('~^/superadmin/applications/([a-f0-9]{32})$~i',$path,$m)&&$method==='DELETE'){actor(true);csrf();jsonOut(deleteApplicant($m[1],body()));}
 if(preg_match('~^/superadmin/users/([1-9][0-9]*)/password$~',$path,$m)&&$method==='PATCH'){actor(true);csrf();jsonOut(setUserPassword((int)$m[1],body()));}
 if($path==='/auth/csrf'&&$method==='GET'){sessionStart();$_SESSION['csrf']??=bin2hex(random_bytes(32));jsonOut(['csrf'=>$_SESSION['csrf']]);}
