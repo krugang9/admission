@@ -1,0 +1,31 @@
+.admission-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.admission-status svg { width: 15px; height: 15px; stroke-width: 2.5; }
+.admission-status--approved,
+.portal-main .legacy-page .workspace-badge.status-APPROVED,
+.portal-main .legacy-page .workspace-badge.status-PASSED,
+.portal-main .legacy-page .status-pill[data-status=APPROVED],
+.portal-main .legacy-page .status-pill[data-status=PASSED] { border: 1px solid #056338; background: #087c48; color: #fff; }
+.admission-status--pending,
+.portal-main .legacy-page .workspace-badge.status-PENDING,
+.portal-main .legacy-page .status-pill[data-status=PENDING] { border: 1px solid #e5bb44; background: #fff0b5; color: #735200; }
+.admission-status--rejected,
+.portal-main .legacy-page .workspace-badge.status-REJECTED,
+.portal-main .legacy-page .workspace-badge.status-FAILED,
+.portal-main .legacy-page .status-pill[data-status=REJECTED],
+.portal-main .legacy-page .status-pill[data-status=FAILED] { border: 1px solid #aa1c31; background: #c92c43; color: #fff; }
+.admission-status--cancelled,
+.portal-main .legacy-page .workspace-badge.status-CANCELLED,
+.portal-main .legacy-page .status-pill[data-status=CANCELLED] { border: 1px solid #475266; background: #596579; color: #fff; }
+.admission-status--unknown { border-color: #cdd6e2; background: #e9eef5; color: #314155; }

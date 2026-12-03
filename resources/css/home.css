@@ -1,0 +1,81 @@
+.home-landing { max-width: 1180px; margin: 0 auto; }
+.home-landing svg { flex-shrink: 0; width: 22px; height: 22px; }
+.home-welcome { padding: 28px 24px; margin-bottom: 20px; border: 1px solid #e8edf3; border-radius: 14px; background: #fff; box-shadow: 0 3px 12px #243b5310; }
+.home-school-logo { display: block; width: 96px; height: 96px; margin: 0 auto 18px; object-fit: contain; }
+.home-school-symbol { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 20px; border: 1px solid #cbe0ff; border-radius: 24px; background: #edf5ff; color: #1474e5; }
+.home-school-symbol svg { width: 42px; height: 42px; }
+.home-welcome h1 { margin: 0 0 6px; color: #0769e8; font-size: clamp(20px, 2.1vw, 27px); font-weight: 800; line-height: 1.65; }
+.home-welcome p { margin: 0; line-height: 1.8; }
+.home-welcome .home-school-name { margin-bottom: 8px; color: #1c3047; font-size: 19px; font-weight: 700; }
+.home-welcome .home-opening-date { color: #cf2146; font-size: 16px; font-weight: 700; }
+.home-welcome .home-instructions { color: #7943bb; font-size: 15px; font-weight: 600; }
+
+.home-lookup { padding: 22px 24px; margin-bottom: 18px; border: 1px solid #75aaff; border-radius: 14px; background: #eaf3ff; box-shadow: 0 3px 12px #1474e510; }
+.home-lookup h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 5px; color: #0765dc; font-size: 18px; font-weight: 750; line-height: 1.5; }
+.home-lookup > p { margin: 0 0 14px; color: #4c6484; font-size: 13px; }
+.home-lookup-form { display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: end; gap: 10px 16px; }
+.home-lookup-form > div { min-width: 0; }
+.home-lookup-form label { display: block; margin-bottom: 7px; color: #273d59; font-size: 13px; font-weight: 700; }
+.home-lookup-form input { min-height: 46px; border-color: #becfe5; border-radius: 8px; font-size: 15px; }
+.home-lookup-form input:focus { border-color: #1474e5; box-shadow: 0 0 0 3px #1474e519; }
+.home-lookup-form .btn { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; border-color: #0868e8; border-radius: 8px; background: #0868e8; font-size: 15px; font-weight: 700; box-shadow: 0 4px 9px #0868e825; }
+.home-lookup-form .btn:hover { background: #0759ca; }
+.home-lookup-form .home-lookup-error { grid-column: 1 / -1; margin: 0; color: #b4233f; font-size: 13px; }
+
+.home-round { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; padding: 13px 18px; margin-bottom: 14px; border: 1px solid #b7d5ff; border-radius: 9px; background: #dcecff; color: #19529c; font-size: 14px; }
+.home-round-state { display: inline-flex; align-items: center; gap: 8px; font-weight: 750; }
+.home-round-dot { width: 9px; height: 9px; border-radius: 50%; background: #0b8756; box-shadow: 0 0 0 4px #0b875613; }
+.home-round.is-closed { border-color: #f3d18e; background: #fff4d9; color: #825510; }
+.home-round.is-closed .home-round-dot { background: #b97812; box-shadow: 0 0 0 4px #b9781213; }
+.home-grades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 26px; }
+.home-grade-card { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 128px; padding: 23px 25px; border: 1px solid transparent; border-radius: 14px; color: #fff; text-align: left; box-shadow: 0 5px 12px #0868e823; transition: transform .16s, box-shadow .16s; }
+.home-grade-card.is-blue { background: linear-gradient(115deg, #0868e8, #006fc9); }
+.home-grade-card.is-red { background: linear-gradient(115deg, #d92345, #df2f4a); box-shadow: 0 5px 12px #df2f4a23; }
+.home-grade-info { min-width: 0; }
+.home-grade-info > strong { display: flex; align-items: center; gap: 11px; margin-bottom: 7px; font-size: 29px; font-weight: 800; line-height: 1.2; }
+.home-grade-info > strong svg { width: 30px; height: 30px; }
+.home-grade-info > span { display: block; font-size: 14px; font-weight: 500; line-height: 1.6; }
+.home-grade-cta { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 7px; padding: 8px 11px; border: 1px solid #ffffff40; border-radius: 99px; background: #ffffff21; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.home-grade-cta svg { width: 16px; height: 16px; }
+.home-grade-card:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 18px #1d355a30; }
+.home-grade-card:focus-visible { outline: 3px solid #236ee9; outline-offset: 4px; }
+.home-grade-card:disabled { opacity: 1; cursor: not-allowed; }
+.home-grade-card:disabled .home-grade-cta { border-style: dashed; background: #00000014; }
+
+.home-statistics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px; margin: 0 0 24px; }
+.home-stat { position: relative; isolation: isolate; overflow: hidden; min-height: 123px; padding: 22px 24px; border-radius: 12px; color: #fff; box-shadow: 0 3px 8px #193b4616; }
+.home-stat.is-cyan { background: #007da5; }
+.home-stat.is-green { background: #00804d; }
+.home-stat.is-orange { background: #ffae1f; color: #552e00; }
+.home-stat > strong { position: relative; z-index: 1; display: block; margin-bottom: 5px; font-size: clamp(28px, 3vw, 36px); font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.home-stat > strong small { font-size: .6em; font-weight: 700; }
+.home-stat > span { position: relative; z-index: 1; font-size: 13px; font-weight: 700; }
+.home-stat .home-stat-icon { position: absolute; z-index: 0; right: 16px; bottom: 15px; width: 62px; height: 62px; opacity: .18; stroke-width: 1.6; }
+.home-stat.is-orange .home-stat-icon { opacity: .13; }
+
+@media (max-width: 1050px) {
+  .home-grade-card { align-items: flex-start; flex-direction: column; gap: 14px; padding: 21px; }
+  .home-grade-cta { align-self: flex-end; }
+}
+@media (max-width: 650px) {
+  .home-welcome { padding: 22px 16px; }
+  .home-school-logo { width: 84px; height: 84px; margin-bottom: 14px; }
+  .home-welcome h1 { font-size: 20px; }
+  .home-welcome .home-school-name { font-size: 16px; }
+  .home-welcome .home-opening-date,
+  .home-welcome .home-instructions { font-size: 14px; }
+  .home-lookup { padding: 18px 16px; }
+  .home-lookup h2 { font-size: 17px; }
+  .home-lookup-form { grid-template-columns: 1fr; gap: 12px; }
+  .home-round { align-items: flex-start; padding: 12px 14px; font-size: 13px; }
+  .home-grades { grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+  .home-grade-card { align-items: center; flex-direction: row; gap: 12px; min-height: 115px; padding: 20px 18px; }
+  .home-grade-info > strong { font-size: 27px; }
+  .home-grade-info > span { font-size: 12px; }
+  .home-grade-cta { align-self: center; gap: 5px; padding: 7px 9px; font-size: 11px; }
+  .home-statistics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-stat { min-height: 111px; padding: 18px 15px; }
+  .home-stat > strong { font-size: 28px; }
+  .home-stat .home-stat-icon { right: 10px; bottom: 12px; width: 45px; height: 45px; }
+}
+@media (prefers-reduced-motion: reduce) { .home-grade-card { transition: none; } }
