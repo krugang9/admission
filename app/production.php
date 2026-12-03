@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /** Year rollover retains all historical applications and starts with every round closed. */
 function rollover(array $b,array $u):array {
- $target=intv($b,'year_id');$backup=intv($b,'backup_id');$password=str($b,'password',255,true);
+ $target=intv($b,'year_id');$backup=intv($b,'backup_id');$password=fieldString($b,'password',255,true);
  if(($b['confirm']??'')!=='CHANGE YEAR')fail(422,'CONFIRM_REQUIRED');
  $account=one('SELECT password_hash FROM users WHERE id=? AND active=1',[$u['id']]);
  if(!$account||!password_verify($password,$account['password_hash']))fail(401,'LOGIN_FAILED');

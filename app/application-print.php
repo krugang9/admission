@@ -89,7 +89,8 @@ function applicationPrintRoutes(string $path, string $method): void {
         if (!$document || !preg_match('~^pdf/[a-f0-9]{48}\.pdf$~D', $document['storage_key'])) fail(404, 'NOT_FOUND');
         $file = ROOT.'/storage/'.$document['storage_key'];
         if (!is_file($file)) fail(404, 'NOT_FOUND');
-        session_write_close();
+        if(defined('KNW_LARAVEL'))admissionFileResponse($file,'application/pdf','application-'.$document['admission_code'].'.pdf',true);
+        admissionCloseSession();
         header('Content-Type: application/pdf');
         header('Content-Disposition: inline; filename="application-'.$document['admission_code'].'.pdf"');
         header("Content-Security-Policy: default-src 'none'; frame-ancestors 'self'");

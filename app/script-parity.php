@@ -36,14 +36,18 @@ function scriptParityRoutes(string $path,string $method):void {
     if($path==='/admin/script/raw.csv'&&$method==='GET'){
         $year=scriptYear();$count=(int)one('SELECT COUNT(*) n FROM applications WHERE year_id=?',[$year])['n'];if($count>10000)fail(422,'EXPORT_LIMIT_10000');
         $items=rows('SELECT LOWER(HEX(public_id)) public_id FROM applications WHERE year_id=? ORDER BY id',[$year]);
-        audit((int)$actor['id'],'EXPORT_SCRIPT_49','year',(string)$year);session_write_close();
+        audit((int)$actor['id'],'EXPORT_SCRIPT_49','year',(string)$year);admissionCloseSession();
+        if(defined('KNW_LARAVEL')){
+            $stream=function()use($items){$out=fopen('php://output','wb');fwrite($out,"\xEF\xBB\xBF");fputcsv($out,legacyExpectedHeader(),',','"','');foreach($items as $item){$values=array_map('csvSafe',scriptRawRow(findApp($item['public_id'])));fputcsv($out,$values,',','"','');}fclose($out);};
+            throw new \Illuminate\Http\Exceptions\HttpResponseException(response()->streamDownload($stream,'Admission_49_columns_'.$year.'.csv',['Content-Type'=>'text/csv; charset=utf-8']));
+        }
         header('Content-Type: text/csv; charset=utf-8');header('Content-Disposition: attachment; filename="Admission_49_columns_'.$year.'.csv"');
         $out=fopen('php://output','wb');fwrite($out,"\xEF\xBB\xBF");fputcsv($out,legacyExpectedHeader(),',','"','');
         foreach($items as $item){$values=array_map(static function($v){$s=(string)($v??'');return preg_match('/^[=+@\-\t\r]/u',$s)?"'".$s:$s;},scriptRawRow(findApp($item['public_id'])));fputcsv($out,$values,',','"','');}fclose($out);exit;
     }
     if($path==='/admin/script/raw'&&$method==='GET'){
         [$limit,$offset,$page]=pagination();$year=scriptYear();$where='a.year_id=?';$args=[$year];
-        $query=str($_GET,'q',150);if($query!==''){$where.=' AND (a.admission_code=? OR p.first_name LIKE ? OR p.last_name LIKE ?)';array_push($args,$query,$query.'%',$query.'%');}
+        $query=fieldString($_GET,'q',150);if($query!==''){$where.=' AND (a.admission_code=? OR p.first_name LIKE ? OR p.last_name LIKE ?)';array_push($args,$query,$query.'%',$query.'%');}
         $from=' FROM applications a JOIN application_profiles p ON p.application_id=a.id WHERE '.$where;
         $count=(int)one('SELECT COUNT(*) n'.$from,$args)['n'];$list=rows('SELECT LOWER(HEX(a.public_id)) public_id'.$from.' ORDER BY a.id DESC LIMIT ? OFFSET ?',[...$args,$limit,$offset]);
         $data=[];foreach($list as $item)$data[]=scriptRawRow(findApp($item['public_id']));

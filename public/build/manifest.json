@@ -1,0 +1,76 @@
+{
+  "_PortalLayout-ek5yjMAs.js": {
+    "file": "assets/PortalLayout-ek5yjMAs.js",
+    "name": "PortalLayout",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_admission-fields-B4zy_Zm6.js": {
+    "file": "assets/admission-fields-B4zy_Zm6.js",
+    "name": "admission-fields",
+    "imports": [
+      "_PortalLayout-ek5yjMAs.js"
+    ]
+  },
+  "resources/js/Pages/Home.vue": {
+    "file": "assets/Home-Dpt9ZeLu.js",
+    "name": "Home",
+    "src": "resources/js/Pages/Home.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PortalLayout-ek5yjMAs.js",
+      "_admission-fields-B4zy_Zm6.js"
+    ]
+  },
+  "resources/js/Pages/RegistrationSuccess.vue": {
+    "file": "assets/RegistrationSuccess-Dv5bIjla.js",
+    "name": "RegistrationSuccess",
+    "src": "resources/js/Pages/RegistrationSuccess.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PortalLayout-ek5yjMAs.js"
+    ]
+  },
+  "resources/js/Pages/Verify.vue": {
+    "file": "assets/Verify-DY-26ZFL.js",
+    "name": "Verify",
+    "src": "resources/js/Pages/Verify.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PortalLayout-ek5yjMAs.js"
+    ]
+  },
+  "resources/js/Pages/Workspace.vue": {
+    "file": "assets/Workspace-CEFWrMP9.js",
+    "name": "Workspace",
+    "src": "resources/js/Pages/Workspace.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PortalLayout-ek5yjMAs.js",
+      "_admission-fields-B4zy_Zm6.js"
+    ],
+    "css": [
+      "assets/Workspace-CH7BtaJv.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-B2JR6AZ_.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/Pages/Home.vue",
+      "resources/js/Pages/RegistrationSuccess.vue",
+      "resources/js/Pages/Verify.vue",
+      "resources/js/Pages/Workspace.vue"
+    ],
+    "css": [
+      "assets/app-CbWs9Ydn.css"
+    ]
+  }
+}

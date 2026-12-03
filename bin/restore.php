@@ -6,7 +6,7 @@ if(PHP_SAPI!=='cli'||$argc<2){fwrite(STDERR,"Usage: php bin/restore.php BACKUP.z
 if(!class_exists(ZipArchive::class))throw new RuntimeException('PHP extension ext-zip is required');
 umask(0077);$archive=realpath($argv[1]);$apply=in_array('--apply',$argv,true);$confirm='';foreach($argv as $arg)if(str_starts_with($arg,'--confirm='))$confirm=substr($arg,10);
 if(!$archive||!is_file($archive))throw new RuntimeException('Backup archive not found');
-$zip=new ZipArchive();if($zip->open($archive)!==true)throw new RuntimeException('Cannot open backup');$password=env('BACKUP_PASSPHRASE');if($password!=='')$zip->setPassword($password);
+$zip=new ZipArchive();if($zip->open($archive)!==true)throw new RuntimeException('Cannot open backup');$password=admissionEnv('BACKUP_PASSPHRASE');if($password!=='')$zip->setPassword($password);
 $manifest=json_decode((string)$zip->getFromName('manifest.json'),true,512,JSON_THROW_ON_ERROR);
 if(($manifest['format']??'')!=='KNW_ADMISSION_BACKUP'||($manifest['version']??'')!=='4.1')throw new RuntimeException('Unsupported backup format');
 $entries=$manifest['entries']??null;if(!is_array($entries)||!$entries||count($entries)>100000)throw new RuntimeException('Invalid backup entry count');
@@ -21,7 +21,7 @@ try{
     if(!$apply)exit(0);
     if($confirm!=='RESTORE')throw new RuntimeException('Use --confirm=RESTORE with --apply');
     if(!is_file(ROOT.'/storage/maintenance.lock'))throw new RuntimeException('Create storage/maintenance.lock after stopping web writes and workers');
-    $mysql=env('MYSQL_BIN','/usr/bin/mysql');$config=env('MYSQL_DUMP_CONFIG');$database=env('MYSQL_DATABASE','admission');
+    $mysql=admissionEnv('MYSQL_BIN','/usr/bin/mysql');$config=admissionEnv('MYSQL_DUMP_CONFIG');$database=admissionEnv('MYSQL_DATABASE','admission');
     if(!$config||!is_file($config)||((fileperms($config)&0077)!==0)||!is_executable($mysql)||!preg_match('/^[A-Za-z0-9_]+$/D',$database))throw new RuntimeException('Configure MYSQL_BIN, MYSQL_DUMP_CONFIG and MYSQL_DATABASE');
     $input=fopen($stage.'/database.sql','rb');$process=proc_open([$mysql,'--defaults-extra-file='.$config,'--default-character-set=utf8mb4','--',$database],[0=>$input,1=>['pipe','w'],2=>['pipe','w']],$pipes);if(!is_resource($process))throw new RuntimeException('Cannot start mysql restore');$stdout=stream_get_contents($pipes[1]);$stderr=stream_get_contents($pipes[2]);fclose($pipes[1]);fclose($pipes[2]);fclose($input);if(proc_close($process)!==0)throw new RuntimeException('Database restore failed: '.mb_substr(trim($stderr?:$stdout),0,500));
     if(!copy($archive,$stage.'/source-backup.zip'))throw new RuntimeException('Cannot stage source backup');

@@ -70,7 +70,7 @@ function renderPdf(array $data,array $schedule,string $token,string $file):void 
     $map=json_decode((string)file_get_contents($mapFile),true,512,JSON_THROW_ON_ERROR);if(($map['frame_count']??0)!==42||count($map['fields']??[])!==42)throw new RuntimeException('PDF_FIELD_MAP_INVALID');
     $tmp=ROOT.'/storage/tmp';if(!is_dir($tmp)&&!mkdir($tmp,0700,true)&&!is_dir($tmp))throw new RuntimeException('Temporary storage unavailable');
     $options=new \chillerlan\QRCode\QROptions(['outputType'=>\chillerlan\QRCode\QRCode::OUTPUT_IMAGE_PNG,'imageBase64'=>false,'scale'=>8,'quietzoneSize'=>2]);$qr=$tmp.'/'.bin2hex(random_bytes(16)).'.png';
-    (new \chillerlan\QRCode\QRCode($options))->render(rtrim(env('APP_URL'),'/').'/verify.html?token='.rawurlencode($token),$qr);
+    (new \chillerlan\QRCode\QRCode($options))->render(rtrim(admissionEnv('APP_URL'),'/').'/verify.html?token='.rawurlencode($token),$qr);
     try{
         $fontDirs=(new \Mpdf\Config\ConfigVariables())->getDefaults()['fontDir'];
         $fontData=(new \Mpdf\Config\FontVariables())->getDefaults()['fontdata'];

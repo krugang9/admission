@@ -6,7 +6,7 @@ if(PHP_SAPI!=='cli'||$argc!==3){fwrite(STDERR,"Usage: php bin/backup.php YEAR_ID
 if(!class_exists(ZipArchive::class))throw new RuntimeException('PHP extension ext-zip is required');
 umask(0077);$year=(int)$argv[1];$uid=(int)$argv[2];
 if(!one("SELECT id FROM users WHERE id=? AND role='SUPER_ADMIN' AND active=1",[$uid])||!one('SELECT id FROM academic_years WHERE id=?',[$year]))exit(1);
-$config=env('MYSQL_DUMP_CONFIG');$binary=env('MYSQL_DUMP_BIN','/usr/bin/mysqldump');$database=env('MYSQL_DATABASE','admission');
+$config=admissionEnv('MYSQL_DUMP_CONFIG');$binary=admissionEnv('MYSQL_DUMP_BIN','/usr/bin/mysqldump');$database=admissionEnv('MYSQL_DATABASE','admission');
 if(!$config||!is_file($config)||((fileperms($config)&0077)!==0)||!is_executable($binary))throw new RuntimeException('Configure private mysqldump option file (0600)');
 if(!preg_match('/^[a-zA-Z0-9_]+$/D',$database))throw new RuntimeException('Invalid database');
 $key=privatePath('backups','zip');$target=ROOT.'/storage/'.$key;$tmp=ROOT.'/storage/tmp/backup-'.bin2hex(random_bytes(12));
@@ -17,7 +17,7 @@ try{
     if(!is_resource($process))throw new RuntimeException('Dump start failed');fclose($pipes[0]);$stderr=stream_get_contents($pipes[2]);fclose($pipes[2]);
     if(proc_close($process)!==0||!is_file($sql)||filesize($sql)===0)throw new RuntimeException('Database dump failed: '.mb_substr(trim($stderr),0,300));
     $zip=new ZipArchive();if($zip->open($target,ZipArchive::CREATE|ZipArchive::OVERWRITE)!==true)throw new RuntimeException('Cannot create backup archive');
-    $password=env('BACKUP_PASSPHRASE');if($password!=='')$zip->setPassword($password);
+    $password=admissionEnv('BACKUP_PASSPHRASE');if($password!=='')$zip->setPassword($password);
     $manifest=['format'=>'KNW_ADMISSION_BACKUP','version'=>'4.1','created_at'=>gmdate('c'),'year_id'=>$year,'database'=>$database,'encrypted'=>$password!=='','entries'=>[]];
     $add=function(string $path,string $name)use($zip,$password,&$manifest):void{
         if(!$zip->addFile($path,$name))throw new RuntimeException('Cannot add '.$name);

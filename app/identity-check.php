@@ -8,7 +8,7 @@ function identityRate(string $id): void {
     if ((int)one('SELECT hits FROM rate_limits WHERE bucket=?', [$bucket])['hits'] > 10) fail(429, 'RATE_LIMIT', 'ลองตรวจสอบหลายครั้งเกินไป กรุณารอ 15 นาที');
 }
 function identityApplicant(array $body): array {
-    $id = str($body, 'idcard', 13);
+    $id = fieldString($body, 'idcard', 13);
     if (!validCitizenId($id)) fail(422, 'INVALID_ID', 'กรุณาใส่บัตรประชาชนให้ถูกต้อง');
     identityRate($id);
     $app = one('SELECT a.id,a.status,a.access_hash,LOWER(HEX(a.public_id)) public_id,p.birth_date FROM applicants person JOIN applications a ON a.applicant_id=person.id JOIN system_state s ON s.active_year_id=a.year_id JOIN application_profiles p ON p.application_id=a.id WHERE person.identity_lookup=?', [lookup($id)]);
@@ -21,10 +21,10 @@ function identityRoutes(string $path, string $method): void {
     $approved=$app&&in_array($app['status'],['APPROVED','PASSED'],true);
     if ($path === '/applications/identity-check') jsonOut(['registered' => (bool)$app,'approved'=>(bool)$approved]);
     if($approved)fail(403,'APPLICATION_APPROVED','ข้อมูลการสมัครได้รับการอนุมัติแล้ว หากต้องการแก้ไขข้อมูลให้ติดต่อโรงเรียน');
-    $birth = dateValue(str($body, 'birth_date', 20, true));
+    $birth = dateValue(fieldString($body, 'birth_date', 20, true));
     if (!$app || !hash_equals((string)$app['birth_date'], $birth)) fail(401, 'VERIFY_FAILED', 'เลขประชาชนหรือวันเดือนปีเกิดไม่ถูกต้อง');
     sessionStart();
-    session_regenerate_id(true);
+    admissionRegenerateSession(true);
     $_SESSION['app_id'] = (int)$app['id'];
     $_SESSION['app_until'] = time() + 1800;
     $_SESSION['app_credential'] = hash('sha256', $app['access_hash']);

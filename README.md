@@ -1,6 +1,10 @@
-# KNW Admission V4.1 Complete Integration
+# KNW Admission — Laravel + Inertia.js + Bootstrap
 
-ระบบรับสมัครนักเรียน PHP 8.2+ และ MySQL 8+ ที่พัฒนาต่อจาก V4.0 โดยรักษา Premium UI และฟังก์ชันเดิม พร้อมเพิ่มส่วนเชื่อมต่อที่ขาดอยู่
+ระบบรับสมัครนักเรียน Laravel 12, Inertia.js 2, Vue 3 และ Bootstrap 5.3 ใช้ PHP 8.2+ และ MySQL/MariaDB โดยรักษาฐานข้อมูล การเข้ารหัส แม่แบบ PDF และฟังก์ชันรับสมัคร/แอดมินเดิม
+
+อ่าน [ขั้นตอนอัปเกรดและติดตั้งบน Plesk](DEPLOYMENT_PLESK_TH.md) ก่อนนำขึ้นโฮสต์ ส่วนเอกสาร V4.1 ด้านล่างอธิบายโมดูล PDF รายงาน และเครื่องมือเดิมที่ยังใช้อยู่
+
+การบันทึกใหม่อยู่ที่ [RegistrationService](app/Services/RegistrationService.php) ใช้ transaction ของ Laravel และการป้องกันส่งซ้ำ มี [migration](database/migrations/2026_12_03_000001_adopt_admission_schema.php) สำหรับเติม schema ที่ขาดโดยไม่รีเซ็ตฐานเดิม และคำสั่ง `php artisan admission:doctor` สำหรับตรวจโฮสต์
 
 ## เพิ่มใน V4.1
 
@@ -15,7 +19,7 @@
 
 การเตรียมและนำ source ขึ้น GitHub อ่าน [GITHUB_TH.md](GITHUB_TH.md)
 
-อ่าน [INSTALLATION_TH.md](INSTALLATION_TH.md) แล้วติดตั้งตามลำดับ `schema.sql` → migration `002.sql` → migration `003_v4_1_complete_integration.sql` → `seed_2570.sql`
+รุ่น Laravel ใช้ `php artisan migrate --force` ตาม [คู่มือ Plesk](DEPLOYMENT_PLESK_TH.md) ไม่ต้อง import SQL เอง สำหรับข้อมูลขั้นตอนรุ่นเก่าอ่าน [INSTALLATION_TH.md](INSTALLATION_TH.md)
 
 รายงานผลทดสอบและข้อจำกัดอยู่ที่ [TEST_REPORT_V4_1.md](TEST_REPORT_V4_1.md)
 

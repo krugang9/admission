@@ -11,7 +11,7 @@ function exportCriteria(array $b):array {
         if(isset($b[$key])&&$b[$key]!==''){$where[]="a.$key=?";$args[]=intv($b,$key);}
     }
     if(isset($b['status'])&&$b['status']!==''){
-        $status=str($b,'status',20,true);
+        $status=fieldString($b,'status',20,true);
         if(!in_array($status,['PENDING','PASSED','APPROVED','FAILED','REJECTED','CANCELLED'],true)) fail(422,'INVALID_STATUS');
         $where[]='a.status=?';$args[]=$status;
     }
@@ -156,6 +156,7 @@ function fileOut(string $key,string $mime,string $name,int $limit=125829120):nev
     $file=ROOT.'/storage/'.$key;if(!is_file($file))fail(404,'NOT_FOUND');
     $size=filesize($file);if($size>$limit)fail(413,'DOWNLOAD_LIMIT');
     $name=preg_replace('/[^A-Za-z0-9._-]/','_',basename($name))?:'download';
+    if(defined('KNW_LARAVEL'))admissionFileResponse($file,$mime,$name);
     header('Content-Type: '.$mime);header('Content-Length: '.(string)$size);header('Content-Disposition: attachment; filename="'.$name.'"');header('Cache-Control: private, no-store');
     $fh=fopen($file,'rb');if(!$fh)fail(404,'NOT_FOUND');fpassthru($fh);fclose($fh);exit;
 }

@@ -5,6 +5,7 @@ function logoRoutes(string $path, string $method): void {
     if ($method === 'GET' && preg_match('~^/logo/([a-f0-9]{48})$~D', $path, $match)) {
         $file = ROOT.'/storage/logos/'.$match[1].'.png';
         if (!is_file($file)) fail(404, 'NOT_FOUND');
+        if(defined('KNW_LARAVEL'))admissionFileResponse($file,'image/png');
         header('Content-Type: image/png');
         header('Cache-Control: public, max-age=86400');
         readfile($file);

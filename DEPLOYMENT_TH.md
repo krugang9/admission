@@ -1,5 +1,7 @@
 # แนวทาง Deploy Production KNW Admission V4.1
 
+> รุ่น Laravel ใช้ [คู่มือ Plesk และ Laravel](DEPLOYMENT_PLESK_TH.md) แทนขั้นตอนติดตั้งรุ่นเก่านี้
+
 ให้อ่าน `INSTALLATION_TH.md` ก่อน เอกสารนี้สรุปเงื่อนไขเพิ่มเติมสำหรับ Production
 
 1. ใช้ HTTPS และชี้ DocumentRoot ไปที่ `public/` เท่านั้น

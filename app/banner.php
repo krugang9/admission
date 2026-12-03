@@ -5,6 +5,7 @@ function bannerRoutes(string $path, string $method): void {
     if ($method === 'GET' && preg_match('~^/banner/([a-f0-9]{48})$~D', $path, $m)) {
         $file = ROOT.'/storage/banners/'.$m[1].'.jpg';
         if (!is_file($file)) fail(404, 'NOT_FOUND');
+        if(defined('KNW_LARAVEL'))admissionFileResponse($file,'image/jpeg');
         header('Content-Type: image/jpeg');
         header('Cache-Control: public, max-age=86400');
         readfile($file);

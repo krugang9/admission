@@ -45,3 +45,10 @@ __pycache__/
 
 # Generated build inventory
 /BUILD_MANIFEST.sha256
+
+# Laravel runtime caches and development server marker
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/public/hot
+/public/storage
+/.phpunit.result.cache
