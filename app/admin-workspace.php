@@ -8,7 +8,7 @@ function workspaceCriteria():array {
         if(array_diff($states,['PENDING','PASSED','APPROVED','FAILED','REJECTED','CANCELLED']))fail(422,'INVALID_STATUS');
         $where[]='a.status IN ('.implode(',',array_fill(0,count($states),'?')).')';array_push($args,...$states);
     }
-    $query=fieldString($_GET,'q',150);if($query!==''){$where[]='(a.admission_code=? OR p.first_name LIKE ? OR p.last_name LIKE ? OR CONCAT(p.prefix,p.first_name,\' \',p.last_name) LIKE ?)';array_push($args,$query,'%'.$query.'%','%'.$query.'%','%'.$query.'%');}
+    $query=fieldString($_GET,'q',150);if($query!==''){[$search,$searchArgs]=applicantSearchPredicate($query,contains:true,fullName:true);$where[]=$search;array_push($args,...$searchArgs);}
     return [implode(' AND ',$where),$args];
 }
 function workspaceList(bool $raw=false):array {

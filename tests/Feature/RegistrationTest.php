@@ -111,6 +111,27 @@ class RegistrationTest extends TestCase {
         DB::table('users')->insertOrIgnore(['username'=>$role,'password_hash'=>password_hash('test-password',PASSWORD_ARGON2ID),'role'=>$role]);
         $this->postJson('/api/v1/auth/login',['username'=>$role,'password'=>'test-password'])->assertOk();
     }
+    public function test_admin_workspace_search_accepts_thai_names_full_names_and_admission_codes():void {
+        $this->submit()->assertCreated();$this->loginStaff('ADMIN');
+        foreach(['ทด','ระบบรับสมัคร','เด็กชายทดสอบ ระบบรับสมัคร','7010001'] as $query){
+            $params=http_build_query(['q'=>$query,'page'=>1,'limit'=>20,'sort'=>'date','direction'=>'desc']);
+            $this->getJson('/api/v1/admin/workspace/list?'.$params)->assertOk()->assertJsonPath('data.total',1)->assertJsonPath('data.items.0.admission_code','7010001');
+        }
+        $this->getJson('/api/v1/admin/workspace/list?q='.urlencode('ไม่พบชื่อนี้'))->assertOk()->assertJsonPath('data.total',0);
+    }
+    public function test_name_search_works_in_lists_raw_data_and_public_search_with_filters():void {
+        $this->submit()->assertCreated();$this->loginStaff('ADMIN');
+        foreach(['/admin/workspace/list','/admin/workspace/raw','/admin/applications','/admin/script/raw','/applications/public'] as $path){
+            foreach(['ทด','ระบบรับสมัคร','7010001'] as $query)$this->getJson('/api/v1'.$path.'?'.http_build_query(['q'=>$query]))->assertOk()->assertJsonPath('data.total',1);
+            foreach(['ไม่พบข้อมูล','%','_','\\',"' OR 1=1 --"] as $query)$this->getJson('/api/v1'.$path.'?'.http_build_query(['q'=>$query]))->assertOk()->assertJsonPath('data.total',0);
+        }
+        DB::table('application_profiles')->update(['first_name'=>'Test นักเรียน']);
+        $this->getJson('/api/v1/admin/workspace/list?q=Test&grade=1&status=PENDING')->assertOk()->assertJsonPath('data.total',1);
+        $this->getJson('/api/v1/admin/workspace/list?q=Test&grade=4')->assertOk()->assertJsonPath('data.total',0);
+        $this->getJson('/api/v1/admin/workspace/list?q=Test&status=APPROVED')->assertOk()->assertJsonPath('data.total',0);
+        $this->getJson('/api/v1/admin/workspace/list?q=Test&page=2&limit=1')->assertOk()->assertJsonPath('data.total',1)->assertJsonCount(0,'data.items');
+        $this->getJson('/api/v1/applications/public?q=701')->assertOk()->assertJsonPath('data.total',1);
+    }
     public function test_sequence_reset_requires_superadmin_password_and_fresh_state():void {
         DB::table('number_sequences')->where('round_id',1)->update(['last_number'=>9]);
         $body=['year_id'=>1,'prefix'=>'701','last_number'=>9,'start_number'=>1,'password'=>'test-password'];

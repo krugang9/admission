@@ -31,6 +31,15 @@ function fieldString(array $b,string $k,int $max=150,bool $required=false):strin
 function validCitizenId(string $id):bool {if(!preg_match('/^[0-9]{13}$/D',$id)||$id==='0000000000000')return false;$sum=0;for($i=0;$i<12;$i++)$sum+=(int)$id[$i]*(13-$i);return ((11-($sum%11))%10)===(int)$id[12];}
 function phoneValue(array $body,string $key):string {$phone=fieldString($body,$key,20);if($phone!==''&&!preg_match('/^[0-9]+$/D',$phone))fail(422,'INVALID_PHONE','กรุณากรอกเบอร์โทรเป็นตัวเลขเท่านั้น');return $phone;}
 function intv(array $b,string $k,int $min=1,int $max=PHP_INT_MAX):int {$v=filter_var($b[$k]??null,FILTER_VALIDATE_INT);if($v===false||$v<$min||$v>$max)fail(422,'INVALID_FIELD',$k);return $v;}
+/** Never bind Thai name searches to the ASCII admission_code column. */
+function applicantSearchPredicate(string $query,bool $contains=false,bool $fullName=false,bool $partialCode=false):array {
+    $escaped=str_replace(['\\','%','_'],['\\\\','\\%','\\_'],$query);
+    $pattern=($contains?'%':'').$escaped.'%';
+    $parts=['p.first_name LIKE ?','p.last_name LIKE ?'];$args=[$pattern,$pattern];
+    if($fullName){$parts[]="CONCAT(p.prefix,p.first_name,' ',p.last_name) LIKE ?";$args[]=$pattern;}
+    if(preg_match('/^[0-9]{1,10}$/D',$query)){$parts[]=$partialCode?'a.admission_code LIKE ?':'a.admission_code=?';$args[]=$partialCode?$pattern:$query;}
+    return ['('.implode(' OR ',$parts).')',$args];
+}
 function dateValue(string $v):string {if(preg_match('~^(\d{1,2})/(\d{1,2})/(\d{4})$~',$v,$m)){$y=(int)$m[3];if($y>2400)$y-=543;$v=sprintf('%04d-%02d-%02d',$y,$m[2],$m[1]);} $d=DateTimeImmutable::createFromFormat('!Y-m-d',$v);if(!$d||$d->format('Y-m-d')!==$v||$v>gmdate('Y-m-d'))fail(422,'INVALID_BIRTH_DATE');return $v;}
 function sessionStart():void {
     if(defined('KNW_LARAVEL'))return;

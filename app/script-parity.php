@@ -47,7 +47,7 @@ function scriptParityRoutes(string $path,string $method):void {
     }
     if($path==='/admin/script/raw'&&$method==='GET'){
         [$limit,$offset,$page]=pagination();$year=scriptYear();$where='a.year_id=?';$args=[$year];
-        $query=fieldString($_GET,'q',150);if($query!==''){$where.=' AND (a.admission_code=? OR p.first_name LIKE ? OR p.last_name LIKE ?)';array_push($args,$query,$query.'%',$query.'%');}
+        $query=fieldString($_GET,'q',150);if($query!==''){[$search,$searchArgs]=applicantSearchPredicate($query);$where.=' AND '.$search;array_push($args,...$searchArgs);}
         $from=' FROM applications a JOIN application_profiles p ON p.application_id=a.id WHERE '.$where;
         $count=(int)one('SELECT COUNT(*) n'.$from,$args)['n'];$list=rows('SELECT LOWER(HEX(a.public_id)) public_id'.$from.' ORDER BY a.id DESC LIMIT ? OFFSET ?',[...$args,$limit,$offset]);
         $data=[];foreach($list as $item)$data[]=scriptRawRow(findApp($item['public_id']));
