@@ -181,3 +181,124 @@
   .legacy-page .workspace-dialog,
   .legacy-page .workspace-dialog .workspace-loading-spinner { animation: none; }
 }
+
+/* Match the student application layout only inside the administrator edit form. */
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) {
+  margin: 22px 0 28px;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) fieldset {
+  min-width: 0;
+  padding: 24px;
+  margin: 0 0 26px;
+  border: 1px solid #dceae5;
+  border-radius: 16px;
+  background: #fff;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) legend {
+  float: none;
+  width: auto;
+  padding: 0 8px;
+  margin: 0 0 18px;
+  color: #16704f;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) label {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  color: #263f46;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) input:not([type=hidden]):not([type=radio]),
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  margin: 8px 0 0;
+  border: 1px solid #d5dfe9;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .birth-date-field {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .birth-date-title {
+  margin: 0 0 10px;
+  color: #263f46;
+  font-size: 15px;
+  font-weight: 600;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .birth-date-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.5fr);
+  gap: 16px;
+  max-width: none;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .birth-date-controls label {
+  color: #607e84;
+  font-size: 13px;
+  font-weight: 500;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .address-search-row {
+  align-items: flex-end;
+  gap: 16px;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .address-search-row button { margin-bottom: 0; }
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .address-hint { margin: 10px 0; }
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .address-location-grid { margin: 16px 0 20px; }
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .guardian-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 16px;
+  margin: 0 0 20px;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .guardian-choice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 16px;
+  margin: 24px 0 20px;
+  border: 1px solid #e0e8f1;
+  border-radius: 12px;
+  background: #f3f6fc;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .guardian-choice label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) input[type=radio] {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+.legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) input[readonly] { background: #f0f3f5; }
+@media (max-width: 767px) {
+  .legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) fieldset { padding: 16px; margin-bottom: 22px; }
+  .legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) legend { margin-bottom: 14px; font-size: 16px; }
+  .legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .grid,
+  .legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .guardian-row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .birth-date-controls { gap: 8px; }
+  .legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .address-search-row { flex-direction: column; align-items: stretch; }
+  .legacy-page .workspace-dialog--form .workspace-dialog-body > form:has(> fieldset) .address-search-row label { width: 100%; }
+}
